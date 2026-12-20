@@ -4,21 +4,18 @@ import {Image} from 'astro:assets';
 
 interface Props {
     link: string;
-    imagePath: string;
+    image: ImageMetadata;
     name: string;
     position: string;
 }
 
-const {link, imagePath, name, position} = Astro.props;
-const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/**/*.{jpeg,jpg,png,gif}')
-if (!images[imagePath]) throw new Error(`"${imagePath}" does not exist in glob: "src/assets/**/*.{jpeg,jpg,png,gif}"`);
+const {link, image, name, position} = Astro.props;
 ---
 
-<!--TODO type guard instead of asserting for Image -->
 {link && link.trim() !== '' ? (
     <a id="container" href={link}>
         <div id="image-container">
-            <Image class="round-img" src={images[imagePath]!()} alt={name}/>
+            <Image class="round-img" src={image} alt={name}/>
         </div>
         <div id="text">
             <span style="font-weight: bold;">{name}</span>
@@ -29,7 +26,7 @@ if (!images[imagePath]) throw new Error(`"${imagePath}" does not exist in glob: 
     <div id="container">
         <div id="image-container">
 
-            <Image class="round-img" src={images[imagePath]!()} alt={name}/>
+            <Image class="round-img" src={image} alt={name}/>
         </div>
         <div id="text">
             <span style="font-weight: bold;">{name}</span>
@@ -38,7 +35,7 @@ if (!images[imagePath]) throw new Error(`"${imagePath}" does not exist in glob: 
     </div>
 )}
 
-<style define:vars={{imagePath}}>
+<style>
     #container {
         position: relative;
         color: white;

@@ -25,7 +25,13 @@ pipeline {
                     '--include',
                     '/{{referenz-\\d+/[^/]+\\.(json|jpg|png)}}'
                 ]
-                stash includes: '**', name: 'referenzen'
+                downloadNextcloud from: '/Anpassung Referenzen/Team/', to: 'src/assets/team-cloud/', extraArgs: [
+                    '--include', '/Anleitung.txt',
+                    '--include', '/*/Profil.txt',
+                    '--include', '/*/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}'
+                ]
+                sh 'test -s src/assets/team-cloud/Anleitung.txt || { echo "Team-Download unvollständig: Anleitung.txt fehlt"; exit 1; }'
+                stash includes: 'src/assets/referenzen/**,src/assets/team-cloud/**', name: 'nextcloud'
             }
         }
         stage('Build') {
@@ -36,7 +42,7 @@ pipeline {
                 }
             }
             steps {
-                unstash 'referenzen'
+                unstash 'nextcloud'
                 kaniko()
             }
         }

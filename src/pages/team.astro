@@ -16,6 +16,19 @@ import partner12 from '../assets/partner_logos/pkv_stiftung.gif';
 import partner13 from '../assets/partner_logos/quadviso.svg';
 
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import silhouette from '../assets/teambilder/silhouette_female.png';
+import { readTeam } from '../team.mjs';
+
+const profiles = import.meta.glob<string>('/src/assets/team-cloud/*/Profil.txt', {
+    eager: true, query: '?raw', import: 'default'
+});
+const photos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/team-cloud/*/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}');
+const cloud = import.meta.glob<string>('/src/assets/team-cloud/Anleitung.txt', { eager: true, query: '?raw', import: 'default' });
+const members = readTeam(profiles, Object.keys(photos), Object.values(cloud)[0]);
+const team = await Promise.all(members.map(async ({ name, position, imagePath }) => ({
+    name, position, image: (await photos[imagePath]!()).default
+})));
 
 ---
 
@@ -54,13 +67,8 @@ import { Image } from 'astro:assets';
                     Auch komplexe Projekte setzen wir mit Präzision und Kreativität um, denn Ihre Zufriedenheit steht stets im Mittelpunkt unseres Handelns.    
                 </p>
                 <div class="cards">
-                    <TeamCard link="" name="Gregor Schmidts" position="Geschäftsführer" imagePath="/src/assets/teambilder/gregor.jpg"></TeamCard>
-                    <TeamCard link="" name="Jessica Martorana" position="Team- und Buchhaltungsassistenz" imagePath="/src/assets/teambilder/team_2.jpg"></TeamCard>
-                    <TeamCard link="" name="Matthias Loschert" position="Projektleiter" imagePath="/src/assets/teambilder/team_5.jpg"></TeamCard>
-                    <TeamCard link="" name="Baris Celik" position="Projektleiter" imagePath="/src/assets/teambilder/baris.jpg"></TeamCard>
-                    <TeamCard link="" name="Tiziana Chianese" position="Teamassistenz" imagePath="/src/assets/teambilder/tiziana.jpg"></TeamCard>
-                    <TeamCard link="" name="Dorel Xhelili" position="Projektleiter" imagePath="/src/assets/teambilder/dorel.jpg"></TeamCard>
-                    <TeamCard link="/karriere/" name="Vielleicht bald du?" position="Bewirb dich jetzt!" imagePath="/src/assets/teambilder/silhouette_female.png"></TeamCard>
+                    {team.map(member => <TeamCard link="" {...member} />)}
+                    <TeamCard link="/karriere/" name="Vielleicht bald du?" position="Bewirb dich jetzt!" image={silhouette}></TeamCard>
                 </div>
             </div>
         </div>
