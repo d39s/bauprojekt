@@ -1,0 +1,21 @@
+Team auf der Website pflegen
+
+Bitte diese Anleitung im Ordner Team lassen. Sie bestätigt beim Build den Download.
+
+Hinzufügen
+Einen vorhandenen Personenordner kopieren und umbenennen. Die Zahl am Anfang
+bestimmt die Reihenfolge. Jeder Ordner braucht einen eigenen Namen.
+In Profil.txt den Text hinter „Name:“ und „Position:“ ersetzen und speichern.
+Das bisherige Foto löschen und genau ein neues Foto hochladen (JPG, JPEG, PNG
+oder WebP, Dateiendung ganz klein oder ganz groß). Am besten ein Hochformat.
+Der Dateiname des Fotos ist frei wählbar.
+
+Ändern
+Profil.txt bearbeiten oder das Foto ersetzen. Auf der Website erscheint der
+Name aus Profil.txt. Der Ordnername dient nur der Übersicht und Sortierung.
+
+Entfernen
+Den ganzen Personenordner aus Team entfernen. Keine Entwürfe hier ablegen.
+
+Änderungen erscheinen nach dem nächsten erfolgreichen Website-Build und
+der Veröffentlichung. Fehlende Angaben oder mehrere Fotos stoppen den Build.
