@@ -1,6 +1,6 @@
-// Jenkins supplies a complete snapshot. Never merge deleted members back in.
-export function readTeam(profiles, photos, cloud) {
-    const root = cloud ? '/src/assets/team-cloud/' : '/src/assets/Team/';
+export function readTeam(profiles, photos, downloadMarker) {
+    if (!downloadMarker?.trim()) throw new Error('Team-Download fehlt: src/assets/team-cloud/Anleitung.txt');
+    const root = '/src/assets/team-cloud/';
     const folders = new Map();
     for (const path of [...Object.keys(profiles), ...photos]) {
         if (!path.startsWith(root)) continue;
