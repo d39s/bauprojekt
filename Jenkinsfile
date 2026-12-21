@@ -37,13 +37,13 @@ pipeline {
         stage('Build') {
             agent {
                 kubernetes {
-                    inheritFrom 'kaniko'
-                    defaultContainer 'kaniko'
+                    inheritFrom 'podman'
+                    defaultContainer 'podman'
                 }
             }
             steps {
                 unstash 'nextcloud'
-                kaniko()
+                podman()
             }
         }
     }
