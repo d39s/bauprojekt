@@ -10,6 +10,10 @@ import benefits7 from '../assets/benefits/WorkLifeBalance.svg';
 import benefits8 from '../assets/benefits/Gehaltspaket.svg';
 import { Image } from 'astro:assets';
 import CollapsibleCard from "../components/CollapsibleCard.astro";
+
+// Auf true setzen, um die Stellenanzeigen bzw. das Bewerbungsformular wieder einzublenden.
+const showJobs = false;
+const showApplicationForm = false;
 ---
 
 <Layout
@@ -28,7 +32,8 @@ import CollapsibleCard from "../components/CollapsibleCard.astro";
                 Weiterhin profitierst du von zahlreichen betrieblichen Angeboten, damit du dich bei uns bestens wohlfühlst und deine Fähigkeiten erweitern kannst.
             </p>
             <p>
-                Wachse, zusammen mit unseren Projekten, über dich hinaus! Bewirb dich auf unsere offenen Stellen oder schicke uns deine Initiativbewerbung.
+                Wachse, zusammen mit unseren Projekten, über dich hinaus!
+                {showJobs && showApplicationForm && "Bewirb dich auf unsere offenen Stellen oder schicke uns deine Initiativbewerbung."}
             </p>
             <p>
                 Wir freuen uns auf dich!
@@ -40,6 +45,16 @@ import CollapsibleCard from "../components/CollapsibleCard.astro";
         <div class="container">
             <h2>Stellenausschreibungen<span>.</span></h2>
 
+            {!showJobs && <>
+                <p>
+                    Aktuell haben wir leider keine offenen Stellen. Schau gerne zu einem späteren Zeitpunkt wieder vorbei!
+                </p>
+                <p>
+                    Du bist überzeugt, dass du trotzdem perfekt zu uns passt? Dann nimm gerne über unsere <a href="/kontakt/">Kontaktseite</a> Verbindung mit uns auf.
+                </p>
+            </>}
+
+            {showJobs && <>
             <CollapsibleCard title="Bauleiter (m/w/d)">
                 <p>
                     Als Bauleiter genießt du die Freiheit selbständig Bauprojekte im gewerblichen Mieterausbau umzusetzen. 
@@ -322,6 +337,7 @@ import CollapsibleCard from "../components/CollapsibleCard.astro";
                     </li>
                 </ul>
             </CollapsibleCard>
+            </>}
             <div class="spacer"></div>
         </div>
     </div>
@@ -369,6 +385,7 @@ import CollapsibleCard from "../components/CollapsibleCard.astro";
         </div>
     </div>
 
+    {showApplicationForm && (
     <div class="card-section light">
         <div class="container">
             <div class="form">
@@ -408,6 +425,7 @@ import CollapsibleCard from "../components/CollapsibleCard.astro";
             </div>
         </div>
     </div>
+    )}
  
 </Layout>
 
